@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Fake gh for the tests. PR state comes from $FAKE_DIR/pr_state (default OPEN).
+set -euo pipefail
+
+case "$1 $2" in
+  "repo view") echo main ;;
+  "pr create")
+    while [ $# -gt 0 ]; do
+      [ "$1" = --body ] && printf '%s' "$2" >"$FAKE_DIR/pr_body.md"
+      shift
+    done
+    echo "https://github.test/acme/shop/pull/1" ;;
+  "pr view")
+    state=$(cat "$FAKE_DIR/pr_state" 2>/dev/null || echo OPEN)
+    jq -n --arg s "$state" --rawfile b "$FAKE_DIR/pr_body.md" \
+      '{state: $s, url: "https://github.test/acme/shop/pull/1", body: $b}' ;;
+  "pr comment") echo "pr comment" >>"$FAKE_DIR/calls.log" ;;
+  *) echo "fake gh: unhandled call: $*" >&2; exit 9 ;;
+esac

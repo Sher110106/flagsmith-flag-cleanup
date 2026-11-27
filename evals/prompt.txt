@@ -1,0 +1,3 @@
+Clean up the stale Flagsmith feature flags in this repo.
+
+This is a non-interactive run, so here are my answers in advance: use a minimum age of 0 days (the demo flags were created today). I approve every flag the scan marks remove or archive, and no other service reads this Flagsmith project. Archive the unreferenced flags now. For the removed flags, stop once the pull request is open; it is not merged yet.

@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Fake Flagsmith CLI for the tests: answers the calls the skill makes from
+# fixtures in $FAKE_DIR, applies --jq, and logs writes to $FAKE_DIR/calls.log.
+set -euo pipefail
+
+jqexpr=.
+args=
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --jq) jqexpr=$2; shift 2 ;;
+    --no-input | --json | --yes) shift ;;
+    -p | -e) shift 2 ;;
+    *) args="$args $1"; shift ;;
+  esac
+done
+args=${args# }
+
+case "$args" in
+  config) f=config.json ;;
+  "environment list") f=envs.json ;;
+  "api api/v1/projects/7/features/?environment="*)
+    id=${args#*environment=}; f=features_${id%%&*}.json ;;
+  "api api/v1/environments/"*"/featurestates/"*)
+    key=${args#api api/v1/environments/}; f=states_${key%%/*}.json ;;
+  "api api/v1/environments/"*"/experiments/"*)
+    [ ! -f "$FAKE_DIR/slow_experiments" ] || sleep 1
+    if [ -s "$FAKE_DIR/experiments_error" ]; then
+      echo "Error: GET https://api.test/experiments/ returned $(cat "$FAKE_DIR/experiments_error")" >&2
+      exit 1
+    fi
+    f=experiments.json ;;
+  "api api/v1/environments/"*"/list-change-requests/"*) f=change_requests.json ;;
+  "api api/v1/projects/7/tags/"*) f=tags.json ;;
+  "feature update "*)
+    echo "$args" >>"$FAKE_DIR/calls.log"
+    echo "✓ Updated feature" >&2
+    exit 0 ;;
+  *) echo "fake flagsmith: unhandled call: $args" >&2; exit 9 ;;
+esac
+jq "$jqexpr" "$FAKE_DIR/$f"
