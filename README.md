@@ -4,6 +4,8 @@ An [Agent Skill](https://agentskills.io) that pays down feature-flag debt with t
 
 Built for Toggle Wars, Track 04 (Flagsmith Agent Skills).
 
+**Demo video (2:54):** [flagsmith-flag-cleanup-demo.mp4](https://github.com/Sher110106/flagsmith-flag-cleanup/releases/download/v1.0.1/flagsmith-flag-cleanup-demo.mp4). One live Claude Code session on the demo repo: the scan, the approval, the pull request, a refused request to archive before the merge, and the archive after it.
+
 ## The problem
 
 A flag is meant to be temporary. Once a rollout reaches everyone, the flag and its dead branch should go, but nobody's sprint has room for that, so they pile up. Flagsmith can tag flags as stale, but only on paid plans, and the tag is where it stops: someone still has to find the code, delete the right branch, fix the tests, open the PR and remember to archive the flag afterwards. Flagsmith's own [Code References post](https://www.flagsmith.com/blog/code-references-announcement) names "a pull request that removes a stale flag" as the next step it has not built yet.
@@ -37,7 +39,7 @@ Then the agent asks which flags to clean up, and for each one it approves:
 3. Confirms no reference is left, runs the tests, and opens the PR (`open-pr.sh`).
 4. After you merge, archives the flags (`archive.sh`), after checking that nobody changed them in Flagsmith since the scan.
 
-Example: [the PR the skill opened on the demo repo](https://github.com/Sher110106/flagsmith-flag-cleanup-demo/pull/5), with no human edits. It keeps the one-page checkout and fuzzy search, inlines the threshold of `50`, deletes the tests of the dead paths, and lists the evidence and the archive commands.
+Example: [the PR the skill opened on the demo repo](https://github.com/Sher110106/flagsmith-flag-cleanup-demo/pull/7), with no human edits. It keeps the one-page checkout and fuzzy search, inlines the threshold of `50`, deletes the tests of the dead paths, and lists the evidence and the archive commands. After the merge, the skill archived the flags and left the undo commands on the PR. The demo repo's main was then reverted, so the next run has work to do.
 
 ## Which flags it removes
 
