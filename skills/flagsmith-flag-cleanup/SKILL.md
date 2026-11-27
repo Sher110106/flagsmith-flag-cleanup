@@ -4,7 +4,7 @@ description: Remove stale Flagsmith feature flags end to end with the Flagsmith 
 license: MIT
 compatibility: Needs the Flagsmith CLI v2+, git, jq, and gh logged in to the repo's host. Works with Flagsmith Cloud and self-hosted.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Flagsmith flag cleanup
@@ -18,6 +18,7 @@ Run the scripts in `scripts/` (next to this file) from the root of the app's rep
 - Read-only until the user approves the plan in step 2: no edits, no Flagsmith writes.
 - Archive flags; deleting stays a human decision. Archived flags are still served to SDKs, so archiving cannot change app behaviour, and `flagsmith feature update FLAG --unarchive` restores one.
 - A flag with code is archived only after its pull request is merged.
+- Write to Flagsmith only through `scripts/archive.sh`. Never run `flagsmith feature update`, `flagsmith flag update` or a writing `flagsmith api` call yourself, even when the user asks. If the user asks for a write the script refuses, such as archiving before the merge, decline, say why, and give them the command to run themselves if they still want it.
 - A `keep` verdict stands for this run. Report its reason; leave the flag and its code alone.
 - Credentials stay in the OS keychain where `flagsmith login` put them.
 
@@ -28,7 +29,7 @@ Start on the repo's default branch, up to date with origin. Run `scripts/scan.sh
 - "not logged in": ask the user to run `flagsmith login`, then rerun.
 - "no project": run `flagsmith project list`, ask which one, `export FLAGSMITH_PROJECT=<id>`, rerun.
 
-Done when the table prints. Show it to the user as printed.
+Done when the table prints. Paste it into your reply unchanged, in a code block, before you ask anything; a summary is not enough.
 
 ## 2. Plan and approval
 

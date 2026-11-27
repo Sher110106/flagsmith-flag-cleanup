@@ -64,6 +64,7 @@ A settled flag that no code reads is `archive`: there is nothing to delete. A na
 - **Archive, never delete.** Flagsmith [still serves archived flags](https://docs.flagsmith.com/managing-flags/core-management) to SDKs, so archiving cannot change app behaviour, and `flagsmith feature update FLAG --unarchive` undoes it. Every archive prints its undo command, and the PR gets a comment listing them.
 - **Archive after merge.** `archive.sh --pr` refuses while the PR is open, fetches before rechecking, and skips a flag the default branch still reads. A later scan on the cleanup branch keeps those flags for the same reason.
 - **Archive only what was approved.** `archive.sh --unreferenced` takes the approved flag names and nothing else.
+- **One way to write.** The agent changes Flagsmith only through `archive.sh`. Asked to skip a refusal, such as archiving before the merge, it declines and gives you the command to run yourself.
 - **Recheck before every write.** `archive.sh` scans again and skips any flag whose state, overrides or history changed since the first scan.
 - **Gates in code, not in prose.** `open-pr.sh` refuses to push if any reference to a removed flag is left (checked again in the commit itself), the test command fails, or HEAD has commits that are not on the base branch. It always opens a new branch and commits only the cleanup's own files: work you had modified or staged before the scan stays out of the PR.
 - **No secrets handled.** The CLI keeps its token in the OS keychain; the skill never reads or prints it.
