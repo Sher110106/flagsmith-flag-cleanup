@@ -4,7 +4,7 @@ An [Agent Skill](https://agentskills.io) that pays down feature-flag debt with t
 
 Built for Toggle Wars, Track 04 (Flagsmith Agent Skills).
 
-**Demo video (2:54):** [flagsmith-flag-cleanup-demo.mp4](https://github.com/Sher110106/flagsmith-flag-cleanup/releases/download/v1.0.1/flagsmith-flag-cleanup-demo.mp4). One live Claude Code session on the demo repo: the scan, the approval, the pull request, a refused request to archive before the merge, and the archive after it.
+**Demo video (2:54):** [watch on YouTube](https://youtu.be/CMNf8WUoIcg) or [download the mp4](https://github.com/Sher110106/flagsmith-flag-cleanup/releases/download/v1.0.1/flagsmith-flag-cleanup-demo.mp4). One live Claude Code session on the demo repo: the scan, the approval, the pull request, a refused request to archive before the merge, and the archive after it.
 
 ## The problem
 
